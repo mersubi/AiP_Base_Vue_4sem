@@ -14,6 +14,7 @@ export default {
       num3: 3,
       arr: ['x', 'y', 'z'],
 	  obj: {x: 1, y: 2, z: 3},
+    text1: 'xxx',
     }
   },
   methods: {
@@ -23,7 +24,38 @@ export default {
 	},
 	s: function(){
 		alert(this.num1 + this.num2)
-	}
+	},
+  getDayName(dayNumber) {
+      const days = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
+      
+      if (dayNumber < 0 || dayNumber > 6) {
+        return 'Неверный номер дня';
+      }
+      
+      return days[dayNumber];
+    },
+  showDay: function() {
+      const today = new Date();
+      const dayNumber = today.getDay(); // 0-6 (0 - воскресенье, 1 - понедельник и т.д.)
+      
+      const dayName = this.getDayName(dayNumber);
+      
+      alert(`Сегодня: ${dayName}`);
+    },
+    show: function(str) {
+		  alert(str);
+	},
+  kv: function(num6){
+    const numkv = num6*num6;
+    alert(numkv);
+  },
+  change: function(){
+    this.text1 ='yyy';
+  },
+  change1: function(){
+    this.text1 ='ddd';
+  },
+  
 }
 }
 </script>
@@ -45,9 +77,14 @@ export default {
 	<p>{{ arr[1] }}</p>
 	<p>{{ arr[2] }}</p>
 	<p>{{ obj.x + obj.y + obj.z }}</p>
-	<button v-on:click="d">Текущая Дата</button>
+	<button @click="d">Текущая Дата</button>
 	<button @mouseover="d">Наведите курсор</button>
-	{{ s() }}
+	<!-- {{ s() }} -->
+  <div><button @click="showDay">Показать текущий день недели</button></div>
+  <!-- {{ kv(6) }} -->
+  <div><button @click="kv(2)">квадрат 2</button><button @click="kv(3)">квадрат 3</button></div>
+  <div>текст для проверки динамичности = {{ text1 }}. изначально xxx</div>
+  <div><button @click="change">поменять текст</button><button @click="change1">поменять текст ещё раз</button></div>
   </div>
 </template>
 
