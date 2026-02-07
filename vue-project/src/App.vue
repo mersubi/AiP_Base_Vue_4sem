@@ -3,7 +3,7 @@ export default {
   data() {
     return {
       name: 'john',
-      surn: 'smith', 
+      surn: 'snow', 
       text: 'page',
       href: 'page.html',
       var1: 1,
@@ -15,7 +15,19 @@ export default {
       arr: ['x', 'y', 'z'],
 	  obj: {x: 1, y: 2, z: 3},
     text1: 'xxx',
+    cost: 35,
+    amount: 3,
+    hrefYt: "https://www.youtube.com/",
     }
+  },
+  computed: {
+	full: function() {
+		return this.name + ' ' + this.surn;
+	},
+  price: function() {
+		return this.cost * this.amount;
+	},
+  
   },
   methods: {
 	d: function() {
@@ -55,6 +67,12 @@ export default {
   change1: function(){
     this.text1 ='ddd';
   },
+  changeCost: function(){
+    this.cost =77;
+  },
+  changeCostumn: function() {
+		this.cost = this.cost * 6;
+	},
   
 }
 }
@@ -85,6 +103,16 @@ export default {
   <div><button @click="kv(2)">квадрат 2</button><button @click="kv(3)">квадрат 3</button></div>
   <div>текст для проверки динамичности = {{ text1 }}. изначально xxx</div>
   <div><button @click="change">поменять текст</button><button @click="change1">поменять текст ещё раз</button></div>
+  <div><p>15 задание:</p></div>
+  <p>{{ name }}</p>
+	<p>{{ surn }}</p>
+	<p>{{ full }}</p>
+  <p>Изначально Cost = 35, amount = 3</p>
+  <p>если менять Cost = {{ cost }}, amount = {{ amount }}</p>
+  <p>Цена {{ price }}</p>
+  <div><button @click="changeCost">поменять Cost на 77</button></div>
+  <div> неработающая ссылка <a @click.prevent :href="hrefYt">you tube</a></div>
+  <div>срабатывает 1 раз<button @click.once="changeCostumn">умножить на 6 cost</button></div>
   </div>
 </template>
 
