@@ -1,119 +1,166 @@
+<template>
+  <div id="app">
+    <!-- Задание 1 -->
+    <div>
+      <h2>Задание 1</h2>
+      <p v-if="visible">Первый абзац</p>
+      <p v-if="!hidden">Второй абзац</p>
+    </div>
+
+    <hr>
+
+    <!-- Задание 2 -->
+    <div>
+      <h2>Задание 2</h2>
+      <p v-if="status">Текст абзаца</p>
+      <button v-if="!status" @click="show">Показать</button>
+      <button v-if="status" @click="hide">Скрыть</button>
+    </div>
+
+    <hr>
+
+    <!-- Задание 3 -->
+    <div>
+      <h2>Задание 3</h2>
+      <div>
+        <button @click="toggle1">Toggle 1</button>
+        <p v-if="visible1">Текст 1</p>
+      </div>
+
+      <div>
+        <button @click="toggle2">Toggle 2</button>
+        <p v-if="visible2">Текст 2</p>
+      </div>
+
+      <div>
+        <button @click="toggle3">Toggle 3</button>
+        <p v-if="visible3">Текст 3</p>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- Задание 4 -->
+    <div>
+      <h2>Задание 4</h2>
+      <div>
+        <button @click="tglText1">
+          {{ isVisibleText1 ? 'скрыть' : 'показать' }}
+        </button>
+        <p v-if="isVisibleText1">Абзац 1</p>
+      </div>
+
+      <div>
+        <button @click="tglText2">
+          {{ isVisibleText2 ? 'скрыть' : 'показать' }}
+        </button>
+        <p v-if="isVisibleText2">Абзац 2</p>
+      </div>
+
+      <div>
+        <button @click="tglText3">
+          {{ isVisibleText3 ? 'скрыть' : 'показать' }}
+        </button>
+        <p v-if="isVisibleText3">Абзац 3</p>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- Задание 5 -->
+    <div>
+      <h2>Задание 5</h2>
+      <p v-if="isAdmin">Вы видите этот текст, так как вы админ</p>
+      <p v-else>Вы видите этот текст, так как вы гость</p>
+      <button @click="toggleAdmin">Сменить статус (isAdmin)</button>
+    </div>
+
+    <hr>
+
+    <!-- Задание 6 -->
+    <div>
+      <h2>Задание 6</h2>
+      <p v-if="day === 1">Понедельник</p>
+      <p v-if="day === 2">Вторник</p>
+      <p v-if="day === 3">Среда</p>
+      <p v-if="day === 4">Четверг</p>
+      <p v-if="day === 5">Пятница</p>
+      <p v-if="day === 6">Суббота</p>
+      <p v-if="day === 7">Воскресенье</p>
+      <button @click="nextDay">Следующий день</button>
+    </div>
+
+    <hr>
+
+    <!-- Задание 7 -->
+    <div>
+      <h2>Задание 7</h2>
+      <p v-if="age <= 18">подросток</p>
+      <p v-else-if="age >= 19 && age <= 25">молодой человек</p>
+      <p v-else>мужчина</p>
+      <input type="number" v-model.number="age">
+    </div>
+
+    <hr>
+
+    <!-- Задание 8 -->
+    <div>
+      <h2>Задание 8</h2>
+      <template v-if="isGroupVisible">
+        <p>Первый абзац группы</p>
+        <p>Второй абзац группы</p>
+        <p>Третий абзац группы</p>
+      </template>
+      <button @click="toggleGroup">
+        {{ isGroupVisible ? 'Скрыть группу' : 'Показать группу' }}
+      </button>
+    </div>
+  </div>
+</template>
+
 <script>
 export default {
   data() {
     return {
-      name: 'john',
-      surn: 'snow', 
-      text: 'page',
-      href: 'page.html',
-      var1: 1,
-      var2: 2,
-      num: 5,
-      num1: 1,
-      num2: 2,
-      num3: 3,
-      arr: ['x', 'y', 'z'],
-	  obj: {x: 1, y: 2, z: 3},
-    text1: 'xxx',
-    cost: 35,
-    amount: 3,
-    hrefYt: "https://www.youtube.com/",
+      visible: true,
+      hidden: false,
+      status: false,
+      visible1: false,
+      visible2: false,
+      visible3: false,
+      isVisibleText1: false,
+      isVisibleText2: false,
+      isVisibleText3: false,
+      isAdmin: true,
+      day: 3,
+      age: 25,
+      isGroupVisible: true
     }
   },
-  computed: {
-	full: function() {
-		return this.name + ' ' + this.surn;
-	},
-  price: function() {
-		return this.cost * this.amount;
-	},
-  
-  },
   methods: {
-	d: function() {
-	  const currentDate = new Date().toLocaleDateString();
-      alert(currentDate);
-	},
-	s: function(){
-		alert(this.num1 + this.num2)
-	},
-  getDayName(dayNumber) {
-      const days = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
-      
-      if (dayNumber < 0 || dayNumber > 6) {
-        return 'Неверный номер дня';
-      }
-      
-      return days[dayNumber];
+    show: function() { this.status = true; },
+    hide: function() { this.status = false; },
+    toggle1: function() { this.visible1 = !this.visible1; },
+    toggle2: function() { this.visible2 = !this.visible2; },
+    toggle3: function() { this.visible3 = !this.visible3; },
+    tglText1: function() { this.isVisibleText1 = !this.isVisibleText1; },
+    tglText2: function() { this.isVisibleText2 = !this.isVisibleText2; },
+    tglText3: function() { this.isVisibleText3 = !this.isVisibleText3; },
+    toggleAdmin: function() { this.isAdmin = !this.isAdmin; },
+    nextDay: function() {
+      this.day = this.day < 7 ? this.day + 1 : 1;
     },
-  showDay: function() {
-      const today = new Date();
-      const dayNumber = today.getDay(); // 0-6 (0 - воскресенье, 1 - понедельник и т.д.)
-      
-      const dayName = this.getDayName(dayNumber);
-      
-      alert(`Сегодня: ${dayName}`);
-    },
-    show: function(str) {
-		  alert(str);
-	},
-  kv: function(num6){
-    const numkv = num6*num6;
-    alert(numkv);
-  },
-  change: function(){
-    this.text1 ='yyy';
-  },
-  change1: function(){
-    this.text1 ='ddd';
-  },
-  changeCost: function(){
-    this.cost =77;
-  },
-  changeCostumn: function() {
-		this.cost = this.cost * 6;
-	},
-  
-}
+    toggleGroup: function() {
+      this.isGroupVisible = !this.isGroupVisible;
+    }
+  }
 }
 </script>
 
-<template>
-  <div>
-    <h1>Решение основного учебника Vue на <a href= https://code.mu/ru/javascript/framework/vue/book/prime/>code.mu</a></h1>
-    <h2>1 модуль</h2>
-    <h3>Selamunaleykum Dunya!</h3>
-    <div>{{ name }}</div>
-    <div>{{ surn }}</div>
-    
-    <a :href="href">{{ text }}</a>
-    
-    <div>{{ var1 + var2 }}</div>
-    <div>квадрат {{num}} = {{ num * num }}</div>
-    <div>summa 4isel = {{ num1 + num2 + num3 }}</div>
-    <p>{{ arr[0] }}</p>
-	<p>{{ arr[1] }}</p>
-	<p>{{ arr[2] }}</p>
-	<p>{{ obj.x + obj.y + obj.z }}</p>
-	<button @click="d">Текущая Дата</button>
-	<button @mouseover="d">Наведите курсор</button>
-	<!-- {{ s() }} -->
-  <div><button @click="showDay">Показать текущий день недели</button></div>
-  <!-- {{ kv(6) }} -->
-  <div><button @click="kv(2)">квадрат 2</button><button @click="kv(3)">квадрат 3</button></div>
-  <div>текст для проверки динамичности = {{ text1 }}. изначально xxx</div>
-  <div><button @click="change">поменять текст</button><button @click="change1">поменять текст ещё раз</button></div>
-  <div><p>15 задание:</p></div>
-  <p>{{ name }}</p>
-	<p>{{ surn }}</p>
-	<p>{{ full }}</p>
-  <p>Изначально Cost = 35, amount = 3</p>
-  <p>если менять Cost = {{ cost }}, amount = {{ amount }}</p>
-  <p>Цена {{ price }}</p>
-  <div><button @click="changeCost">поменять Cost на 77</button></div>
-  <div> неработающая ссылка <a @click.prevent :href="hrefYt">you tube</a></div>
-  <div>срабатывает 1 раз<button @click.once="changeCostumn">умножить на 6 cost</button></div>
-  </div>
-  
-</template>
+<style>
+#app { font-family: sans-serif; margin: 20px; }
+button { margin: 5px 0; display: block; }
+input { display: block; margin-top: 10px; }
+hr { margin: 20px 0; }
 
+</style>
