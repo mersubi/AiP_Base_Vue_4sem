@@ -114,5 +114,6 @@ export default {
   <div> неработающая ссылка <a @click.prevent :href="hrefYt">you tube</a></div>
   <div>срабатывает 1 раз<button @click.once="changeCostumn">умножить на 6 cost</button></div>
   </div>
+  
 </template>
 
