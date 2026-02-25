@@ -1,120 +1,271 @@
 <template>
   <div id="app">
-    <!-- Задание 1 -->
-    <div>
-      <h2>Задание 1</h2>
-      <p v-if="visible">Первый абзац</p>
-      <p v-if="!hidden">Второй абзац</p>
-    </div>
+    <h1>Модуль: Циклы</h1>
 
-    <hr>
-
-    <!-- Задание 2 -->
-    <div>
-      <h2>Задание 2</h2>
-      <p v-if="status">Текст абзаца</p>
-      <button v-if="!status" @click="show">Показать</button>
-      <button v-if="status" @click="hide">Скрыть</button>
-    </div>
-
-    <hr>
-
-    <!-- Задание 3 -->
-    <div>
-      <h2>Задание 3</h2>
+    <!-- Массивы в циклах -->
+    <section>
+      <hr>
+      <h2>Массивы в циклах</h2>
+      
+      <!-- Задание 1 -->
       <div>
-        <button @click="toggle1">Toggle 1</button>
-        <p v-if="visible1">Текст 1</p>
+        <h3>Задание 1</h3>
+        <div v-for="elem in items">
+          {{ elem }}
+        </div>
       </div>
 
+      <!-- Задание 2 -->
       <div>
-        <button @click="toggle2">Toggle 2</button>
-        <p v-if="visible2">Текст 2</p>
+        <h3>Задание 2</h3>
+        <div v-for="elem in items">
+          {{ elem * elem }}
+        </div>
       </div>
 
+      <!-- Задание 3 -->
       <div>
-        <button @click="toggle3">Toggle 3</button>
-        <p v-if="visible3">Текст 3</p>
+        <h3>Задание 3</h3>
+        <ul>
+          <li v-for="elem in items">
+            {{ elem }}
+          </li>
+        </ul>
       </div>
-    </div>
+    </section>
 
-    <hr>
-
-    <!-- Задание 4 -->
-    <div>
-      <h2>Задание 4</h2>
+    <!-- Атрибуты при переборе массивов -->
+    <section>
+      <hr>
+      <h2>Атрибуты при переборе массивов</h2>
+      
+      <!-- Задание 1 -->
       <div>
-        <button @click="tglText1">
-          {{ isVisibleText1 ? 'скрыть' : 'показать' }}
-        </button>
-        <p v-if="isVisibleText1">Абзац 1</p>
+        <h3>Задание 1</h3>
+        <div v-for="inpValue in inputs">
+          <input :value="inpValue">
+        </div>
       </div>
+    </section>
 
+    <!-- Индексы в цикле v-for -->
+    <section>
+      <hr>
+      <h2>Индексы в цикле v-for</h2>
+      
+      <!-- Задание 1 -->
       <div>
-        <button @click="tglText2">
-          {{ isVisibleText2 ? 'скрыть' : 'показать' }}
-        </button>
-        <p v-if="isVisibleText2">Абзац 2</p>
+        <h3>Задание 1</h3>
+        <ul>
+          <li v-for="(elem, index) in items">
+            {{ index + 1 }} - {{ elem }}
+          </li>
+        </ul>
       </div>
+    </section>
 
+    <!-- Перебор объектов в Vue -->
+    <section>
+      <hr>
+      <h2>Перебор объектов в Vue</h2>
+      
+      <!-- Задание 1 -->
       <div>
-        <button @click="tglText3">
-          {{ isVisibleText3 ? 'скрыть' : 'показать' }}
-        </button>
-        <p v-if="isVisibleText3">Абзац 3</p>
+        <h3>Задание 1</h3>
+        <ul>
+          <li v-for="salary in users">
+            {{ salary }}
+          </li>
+        </ul>
       </div>
-    </div>
 
-    <hr>
+      <!-- Задание 2 -->
+      <div>
+        <h3>Задание 2</h3>
+        <ul>
+          <li v-for="(salary, user) in users">
+            {{ user }} - {{ salary }}
+          </li>
+        </ul>
+      </div>
 
-    <!-- Задание 5 -->
-    <div>
-      <h2>Задание 5</h2>
-      <p v-if="isAdmin">Вы видите этот текст, так как вы админ</p>
-      <p v-else>Вы видите этот текст, так как вы гость</p>
-      <button @click="toggleAdmin">Сменить статус (isAdmin)</button>
-    </div>
+      <!-- Задание 3 -->
+      <div>
+        <h3>Задание 3</h3>
+        <ul>
+          <li v-for="(salary, user, index) in users">
+            {{ user }} - {{ salary }} - {{ index }}
+          </li>
+        </ul>
+      </div>
 
-    <hr>
+      <!-- Задание 4 -->
+      <div>
+        <h3>Задание 4</h3>
+        <ul>
+          <li v-for="(salary, user, index) in users">
+            {{ user }} - {{ salary }} - {{ index + 1 }}
+          </li>
+        </ul>
+      </div>
+    </section>
 
-    <!-- Задание 6 -->
-    <div>
-      <h2>Задание 6</h2>
-      <p v-if="day === 1">Понедельник</p>
-      <p v-if="day === 2">Вторник</p>
-      <p v-if="day === 3">Среда</p>
-      <p v-if="day === 4">Четверг</p>
-      <p v-if="day === 5">Пятница</p>
-      <p v-if="day === 6">Суббота</p>
-      <p v-if="day === 7">Воскресенье</p>
-      <button @click="nextDay">Следующий день</button>
-    </div>
+    <!-- Перебор группы тегов в Vue -->
+    <section>
+      <hr>
+      <h2>Перебор группы тегов в Vue</h2>
+      
+      <!-- Задание 1 -->
+      <div>
+        <h3>Задание 1</h3>
+        <div v-for="elem in groupItems">
+          <p>{{ elem }}</p>
+          <p class="divider"></p>
+        </div>
+      </div>
 
-    <hr>
+      <!-- Задание 2 -->
+      <div>
+        <h3>Задание 2</h3>
+        <ul>
+          <template v-for="elem in groupItems">
+            <li>{{ elem }}</li>
+            <li class="divider"></li>
+          </template>
+        </ul>
+      </div>
+    </section>
 
-    <!-- Задание 7 -->
-    <div>
-      <h2>Задание 7</h2>
-      <p v-if="age <= 18">подросток</p>
-      <p v-else-if="age >= 19 && age <= 25">молодой человек</p>
-      <p v-else>мужчина</p>
-      <input type="number" v-model.number="age">
-    </div>
+    <!-- Перебор массива объектов в Vue -->
+    <section>
+      <hr>
+      <h2>Перебор массива объектов в Vue</h2>
 
-    <hr>
+      <!-- Задание 1 -->
+      <div>
+        <h3>Задание 1</h3>
+        <ul>
+          <li v-for="href in hrefs">
+            <a :href="href.href">{{ href.text }}</a>
+          </li>
+        </ul>
+      </div>
 
-    <!-- Задание 8 -->
-    <div>
-      <h2>Задание 8</h2>
-      <template v-if="isGroupVisible">
-        <p>Первый абзац группы</p>
-        <p>Второй абзац группы</p>
-        <p>Третий абзац группы</p>
-      </template>
-      <button @click="toggleGroup">
-        {{ isGroupVisible ? 'Скрыть группу' : 'Показать группу' }}
-      </button>
-    </div>
+      <!-- Задание 2 -->
+      <div>
+        <h3>Задание 2</h3>
+        <table>
+          <tr v-for="product in products">
+            <td>{{ product.name }}</td>
+            <td>{{ product.price }}</td>
+            <td>{{ product.quantity }}</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- Цикл в диапазоне в Vue -->
+    <section>
+      <hr>
+      <h2>Цикл в диапазоне в Vue</h2>
+      
+      <!-- Задание 1 -->
+      <div>
+        <h3>Задание 1</h3>
+        <p v-for="num in 30">{{ num }}</p>
+      </div>
+    </section>
+
+    <!-- Условия в циклах в Vue -->
+    <section>
+      <hr>
+      <h2>Условия в циклах в Vue</h2>
+      
+      <!-- Задание 1 -->
+      <div>
+        <h3>Задание 1</h3>
+        <ul>
+          <template v-for="elem in nums">
+            <li v-if="elem > 0">{{ elem }}</li>
+          </template>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Получение данных из массива объектов в Vue -->
+    <section>
+      <hr>
+      <h2>Получение данных из массива объектов в Vue</h2>
+
+      <!-- Задание 1 -->
+      <div>
+        <h3>Задание 1</h3>
+        <ul>
+          <li v-for="product in products">
+            {{ product.name }} - {{ product.price }}
+          </li>
+        </ul>
+      </div>
+
+      <!-- Задание 2 -->
+      <div>
+        <h3>Задание 2</h3>
+        <table>
+          <tr v-for="product in products">
+            <td>{{ product.name }}</td>
+            <td>{{ product.price }}</td>
+            <td>{{ product.quantity }}</td>
+            <td>{{ product.price * product.quantity }}</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- Реактивность массивов в Vue -->
+    <section>
+      <hr>
+      <h2>Реактивность массивов в Vue</h2>
+
+      <!-- Задание 1: Добавление элемента в конец -->
+      <div>
+        <h3>Задание 1</h3>
+        <ul>
+          <li v-for="elem in reactiveList">{{ elem }}</li>
+        </ul>
+        <button @click="addElement">Добавить элемент</button>
+      </div>
+
+      <!-- Задание 2: Удаление последнего элемента -->
+      <div>
+        <h3>Задание 2</h3>
+        <button @click="removeLast">Удалить последний</button>
+      </div>
+
+      <!-- Задание 3: Удаление второго элемента -->
+      <div>
+        <h3>Задание 3</h3>
+        <button @click="removeSecond">Удалить второй элемент</button>
+      </div>
+
+      <!-- Задание 4: Редактирование первого элемента -->
+      <div>
+        <h3>Задание 4</h3>
+        <button @click="editFirst">Изменить первый элемент</button>
+      </div>
+
+      <!-- Задание 5: Сортировка по возрастанию -->
+      <div>
+        <h3>Задание 5</h3>
+        <button @click="sortAsc">Сортировать по возрастанию</button>
+      </div>
+
+      <!-- Задание 6: Переворот массива -->
+      <div>
+        <h3>Задание 6</h3>
+        <button @click="reverseList">Перевернуть массив</button>
+      </div>
+    </section>
+
   </div>
 </template>
 
@@ -122,45 +273,78 @@
 export default {
   data() {
     return {
-      visible: true,
-      hidden: false,
-      status: false,
-      visible1: false,
-      visible2: false,
-      visible3: false,
-      isVisibleText1: false,
-      isVisibleText2: false,
-      isVisibleText3: false,
-      isAdmin: true,
-      day: 3,
-      age: 25,
-      isGroupVisible: true
+      items: [1, 2, 3, 4, 5],
+      inputs: ['text1', 'text2', 'text3'],
+      users: {
+        user1: '100$',
+        user2: '200$',
+        user3: '300$',
+      },
+      groupItems: [1, 2, 3],
+      hrefs: [
+        {href: '1.html', text: 'text1'},
+        {href: '2.html', text: 'text2'},
+        {href: '3.html', text: 'text3'},
+      ],
+      products: [
+        { name: 'product1', price: 100, quantity: 5 },
+        { name: 'product2', price: 200, quantity: 4 },
+        { name: 'product3', price: 300, quantity: 3 },
+      ],
+      nums: [1, -2, 3, -4, 5],
+      
+      // Данные для "Реактивность массивов в Vue"
+      reactiveList: [1, 5, 2, 4, 3]
     }
   },
   methods: {
-    show: function() { this.status = true; },
-    hide: function() { this.status = false; },
-    toggle1: function() { this.visible1 = !this.visible1; },
-    toggle2: function() { this.visible2 = !this.visible2; },
-    toggle3: function() { this.visible3 = !this.visible3; },
-    tglText1: function() { this.isVisibleText1 = !this.isVisibleText1; },
-    tglText2: function() { this.isVisibleText2 = !this.isVisibleText2; },
-    tglText3: function() { this.isVisibleText3 = !this.isVisibleText3; },
-    toggleAdmin: function() { this.isAdmin = !this.isAdmin; },
-    nextDay: function() {
-      this.day = this.day < 7 ? this.day + 1 : 1;
+    // Задание 1
+    addElement: function() {
+      this.reactiveList.push(6);
     },
-    toggleGroup: function() {
-      this.isGroupVisible = !this.isGroupVisible;
+    // Задание 2
+    removeLast: function() {
+      this.reactiveList.pop();
+    },
+    // Задание 3
+    removeSecond: function() {
+      this.reactiveList.splice(1, 1);
+    },
+    // Задание 4
+    editFirst: function() {
+      this.reactiveList[0] = '!';
+    },
+    // Задание 5
+    sortAsc: function() {
+      this.reactiveList.sort((a, b) => a - b);
+    },
+    // Задание 6
+    reverseList: function() {
+      this.reactiveList.reverse();
     }
   }
 }
 </script>
 
 <style>
-#app { font-family: sans-serif; margin: 20px; }
-button { margin: 5px 0; display: block; }
-input { display: block; margin-top: 10px; }
-hr { margin: 20px 0; }
-
+table {
+  border-collapse: collapse;
+}
+td {
+  border: 1px solid black;
+  padding: 5px 10px;
+}
+.divider {
+  border-bottom: 1px solid #ccc;
+  margin: 5px 0;
+  list-style-type: none;
+}
+#app {
+  font-family: sans-serif;
+  padding: 20px;
+}
+button {
+  margin: 5px 0;
+  display: block;
+}
 </style>
