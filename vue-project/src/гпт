@@ -1,0 +1,197 @@
+<template>
+    <div class="container">
+        <h1>Планировщик недели</h1>
+
+        <div class="board">
+            <div v-for="day in days" :key="day" class="column" @dragover.prevent @drop="onDrop(day)">
+                <h2>{{ day }}</h2>
+
+                <div v-for="task in tasks[day]" :key="task.id" class="task" :class="{ completed: task.completed }"
+                    draggable="true" @dragstart="onDragStart(task, day)">
+                    <span class="task-text">{{ task.text }}</span>
+
+                    <div class="task-buttons">
+                        <button @click="toggleComplete(day, task.id)">✔</button>
+                        <button @click="deleteTask(day, task.id)">✕</button>
+                    </div>
+                </div>
+
+                <div class="add-task">
+                    <input v-model="newTask[day]" placeholder="Новая задача..." @keyup.enter="addTask(day)" />
+                    <button @click="addTask(day)">+</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<script setup>
+    import { reactive, ref } from "vue"
+
+    const days = [
+        "Понедельник",
+        "Вторник",
+        "Среда",
+        "Четверг",
+        "Пятница",
+        "Суббота",
+        "Воскресенье"
+    ]
+
+    const tasks = reactive({})
+    const newTask = reactive({})
+    const draggedTask = ref(null)
+    const fromDay = ref(null)
+
+    // Инициализация
+    days.forEach(day => {
+        tasks[day] = []
+        newTask[day] = ""
+    })
+
+    function addTask(day) {
+        if (!newTask[day].trim()) return
+
+        tasks[day].push({
+            id: Date.now(),
+            text: newTask[day],
+            completed: false
+        })
+
+        newTask[day] = ""
+    }
+
+    function deleteTask(day, id) {
+        tasks[day] = tasks[day].filter(task => task.id !== id)
+    }
+
+    function toggleComplete(day, id) {
+        const task = tasks[day].find(t => t.id === id)
+        if (task) {
+            task.completed = !task.completed
+        }
+    }
+
+    function onDragStart(task, day) {
+        draggedTask.value = task
+        fromDay.value = day
+    }
+
+    function onDrop(toDay) {
+        if (!draggedTask.value) return
+
+        tasks[fromDay.value] = tasks[fromDay.value].filter(
+            t => t.id !== draggedTask.value.id
+        )
+
+        tasks[toDay].push(draggedTask.value)
+
+        draggedTask.value = null
+        fromDay.value = null
+    }
+</script>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #1e1e2f;
+        color: #e6e6e6;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+    h1 {
+        text-align: center;
+    }
+
+    .board {
+        display: flex;
+        gap: 15px;
+        overflow-x: auto;
+    }
+
+    .column {
+        background: #2a2a40;
+        padding: 10px;
+        border-radius: 10px;
+        min-width: 220px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .column h2 {
+        text-align: center;
+    }
+
+    .task {
+        background: #3b3b5c;
+        padding: 8px;
+        margin-bottom: 8px;
+        border-radius: 6px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: grab;
+        transition: 0.3s ease;
+    }
+
+    .task-text {
+        flex: 1;
+    }
+
+    .task-buttons {
+        display: flex;
+        gap: 5px;
+    }
+
+    .task button {
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 14px;
+        color: #e6e6e6;
+    }
+
+    .task button:hover {
+        opacity: 0.7;
+    }
+
+    .task.completed {
+        background: #2e7d32;
+    }
+
+    .task.completed .task-text {
+        text-decoration: line-through;
+        opacity: 0.8;
+    }
+
+    .add-task {
+        display: flex;
+        gap: 5px;
+        margin-top: 10px;
+    }
+
+    .add-task input {
+        flex: 1;
+        padding: 6px;
+        background: #1e1e2f;
+        border: 1px solid #555;
+        border-radius: 4px;
+        color: #e6e6e6;
+    }
+
+    .add-task button {
+        padding: 6px 10px;
+        background: #4fc3f7;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        color: white;
+    }
+
+    .add-task button:hover {
+        opacity: 0.8;
+    }
+</style>

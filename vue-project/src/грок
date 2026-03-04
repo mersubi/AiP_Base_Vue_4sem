@@ -1,0 +1,235 @@
+<template>
+    <div class="week-planner">
+        <h1>Планировщик недели</h1>
+
+        <div class="days-container">
+            <div v-for="day in days" :key="day.id" class="day-column" @dragover.prevent @drop="onDrop($event, day.id)">
+                <h2>{{ day.name }}</h2>
+
+                <button @click="addTask(day.id)" class="add-btn">
+                    + Добавить задачу
+                </button>
+
+                <div class="tasks-list">
+                    <div v-for="task in tasks[day.id]" :key="task.id" class="task"
+                        :class="{ completed: task.completed }" draggable="true"
+                        @dragstart="onDragStart($event, task, day.id)" @dragend="onDragEnd">
+                        <span class="task-text">{{ task.text }}</span>
+
+                        <div class="task-actions">
+                            <button @click="toggleComplete(task)" class="complete-btn"
+                                :title="task.completed ? 'Отменить выполнение' : 'Отметить выполненным'">
+                                {{ task.completed ? '↺' : '✓' }}
+                            </button>
+                            <button @click="deleteTask(task.id, day.id)" class="delete-btn" title="Удалить задачу">
+                                ×
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<script setup>
+    // ... (скрипт остаётся без изменений)
+    import { ref } from 'vue'
+
+    const days = [
+        { id: 'monday', name: 'Понедельник' },
+        { id: 'tuesday', name: 'Вторник' },
+        { id: 'wednesday', name: 'Среда' },
+        { id: 'thursday', name: 'Четверг' },
+        { id: 'friday', name: 'Пятница' },
+        { id: 'saturday', name: 'Суббота' },
+        { id: 'sunday', name: 'Воскресенье' }
+    ]
+
+    const tasks = ref({
+        monday: [], tuesday: [], wednesday: [], thursday: [],
+        friday: [], saturday: [], sunday: []
+    })
+
+    let draggedTask = null
+    let sourceDay = null
+
+    function addTask(dayId) {
+        const text = prompt('Введите задачу:')
+        if (!text?.trim()) return
+        const newTask = { id: Date.now() + Math.random(), text: text.trim(), completed: false }
+        tasks.value[dayId].push(newTask)
+    }
+
+    function deleteTask(taskId, dayId) {
+        if (!confirm('Удалить задачу?')) return
+        tasks.value[dayId] = tasks.value[dayId].filter(t => t.id !== taskId)
+    }
+
+    function toggleComplete(task) {
+        task.completed = !task.completed
+    }
+
+    function onDragStart(e, task, dayId) {
+        draggedTask = task
+        sourceDay = dayId
+        e.dataTransfer.effectAllowed = 'move'
+        setTimeout(() => e.target.classList.add('dragging'), 0)
+    }
+
+    function onDragEnd(e) {
+        e.target.classList.remove('dragging')
+        draggedTask = null
+        sourceDay = null
+    }
+
+    function onDrop(e, targetDayId) {
+        e.preventDefault()
+        if (!draggedTask || sourceDay === targetDayId) return
+        tasks.value[sourceDay] = tasks.value[sourceDay].filter(t => t.id !== draggedTask.id)
+        tasks.value[targetDayId].push(draggedTask)
+        draggedTask = null
+        sourceDay = null
+    }
+</script>
+
+<style scoped>
+    .week-planner {
+        font-family: system-ui, sans-serif;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 20px 12px;
+    }
+
+    .days-container {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(190px, 1fr));
+        gap: 14px;
+        margin-top: 24px;
+    }
+
+    .day-column {
+        background: #f9f9fb;
+        border-radius: 10px;
+        padding: 16px 12px;
+        min-height: 520px;
+        border: 1px solid #e2e8f0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .day-column h2 {
+        margin: 0 0 14px;
+        text-align: center;
+        font-size: 1.25rem;
+        color: #1e293b;
+    }
+
+    .add-btn {
+        width: 100%;
+        padding: 9px;
+        margin-bottom: 14px;
+        background: #3b82f6;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 500;
+    }
+
+    .add-btn:hover {
+        background: #2563eb;
+    }
+
+    .tasks-list {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .task {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 10px 12px;
+        display: flex;
+        align-items: flex-start;
+        cursor: grab;
+        user-select: none;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        gap: 10px;
+    }
+
+    .task.dragging {
+        opacity: 0.45;
+        transform: scale(0.98);
+    }
+
+    .task.completed {
+        background: #ecfdf5;
+        border-color: #a7f3d0;
+    }
+
+    .task-text {
+        flex: 1;
+        word-break: break-word;
+        color: #000;
+        font-size: 1.02rem;
+        line-height: 1.45;
+        padding-top: 3px;
+        /* выравнивание по верху с кнопками */
+    }
+
+    .task.completed .task-text {
+        text-decoration: line-through;
+    }
+
+    .task-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-left: auto;
+        padding-top: 2px;
+    }
+
+    .complete-btn,
+    .delete-btn {
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        border: none;
+        font-size: 1.1rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.13s;
+    }
+
+    .complete-btn {
+        background: #10b981;
+        color: white;
+    }
+
+    .complete-btn:hover {
+        background: #059669;
+    }
+
+    .task.completed .complete-btn {
+        background: #f59e0b;
+    }
+
+    .task.completed .complete-btn:hover {
+        background: #d97706;
+    }
+
+    .delete-btn {
+        background: #ef4444;
+        color: white;
+    }
+
+    .delete-btn:hover {
+        background: #dc2626;
+    }
+</style>
